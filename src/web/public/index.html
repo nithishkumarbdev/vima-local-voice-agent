@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20170f" />
+    <meta
+      name="description"
+      content="A local, voice-first restaurant steward powered by the Vima3ya ordering engine."
+    />
+    <title>Vima Local Voice Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Vima3ya home">
+          <span class="brand-mark">VA</span>
+          <span>
+            <strong>Vima</strong>
+            <small>Local Voice Assistant</small>
+          </span>
+        </a>
+        <div class="local-pill"><span></span> Fully local</div>
+      </header>
+
+      <section class="experience" aria-label="Voice ordering experience">
+        <section class="voice-panel">
+          <div class="voice-heading">
+            <p class="eyebrow">Your voice, your assistant</p>
+            <h1>What can I help with?</h1>
+            <p>Have a natural conversation, get thoughtful explanations and useful context, or switch to grounded restaurant ordering.</p>
+          </div>
+
+          <div class="assistant-mode" role="group" aria-label="Assistant mode">
+            <button class="active" type="button" data-assistant-mode="assistant">General assistant</button>
+            <button type="button" data-assistant-mode="restaurant">Restaurant order</button>
+          </div>
+
+          <div class="voice-stage">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <button class="mic-button" id="micButton" type="button" aria-label="Start voice input">
+              <span class="mic-icon" aria-hidden="true"><i></i></span>
+            </button>
+            <strong id="voiceStatus">Tap to speak</strong>
+            <span id="voiceHint">Whisper speech · Qwen 1.7B · fully local</span>
+          </div>
+
+          <div class="quick-prompts" aria-label="Suggested requests">
+            <button type="button" data-prompt="Explain quantum computing simply, with an everyday example" data-prompt-mode="assistant">Learn something</button>
+            <button type="button" data-prompt="Help me write a warm, polite follow-up message" data-prompt-mode="assistant">Help me write</button>
+            <button type="button" data-prompt="Brainstorm five creative ideas for a relaxing weekend" data-prompt-mode="assistant">Brainstorm ideas</button>
+            <button type="button" data-prompt="What do you have?" data-prompt-mode="restaurant">Explore the menu</button>
+          </div>
+
+          <form class="text-entry" id="textForm">
+            <label class="sr-only" for="textInput">Type a request</label>
+            <input id="textInput" name="input" autocomplete="off" maxlength="500" placeholder="Or ask anything…" />
+            <button type="submit" aria-label="Send request">Send <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+
+        <aside class="side-panel">
+          <div class="side-header">
+            <div>
+              <p class="eyebrow">Live session</p>
+              <h2>Conversation</h2>
+            </div>
+            <button class="icon-button" id="newSession" type="button" title="Start a new conversation" aria-label="Start a new conversation">↻</button>
+          </div>
+
+          <div class="conversation" id="conversation" aria-live="polite" aria-label="Conversation transcript">
+            <article class="message steward-message">
+                <div class="avatar">VA</div>
+                <div>
+                <span>Vima</span>
+                <p>Hi—I’m your local assistant. Tap the microphone and ask me anything.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="order-card">
+            <div class="order-title">
+              <h3>Restaurant order</h3>
+              <span id="itemCount">0 items</span>
+            </div>
+            <div class="order-lines" id="orderLines">
+              <p class="empty-order">Your selections will appear here.</p>
+            </div>
+            <div class="order-total">
+              <span>Total</span>
+              <strong id="orderTotal">₹0</strong>
+            </div>
+          </div>
+
+          <label class="sound-toggle">
+            <input id="soundToggle" type="checkbox" checked />
+            <span class="toggle-track"><span></span></span>
+            Speak responses aloud
+          </label>
+        </aside>
+      </section>
+
+      <footer>
+        <span>Voice stays in this browser session</span>
+        <span>Whisper + Qwen 1.7B run privately on this computer</span>
+      </footer>
+    </main>
+  </body>
+</html>
