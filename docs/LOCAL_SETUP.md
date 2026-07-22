@@ -5,7 +5,7 @@ The core restaurant CLI needs only Node.js and pnpm. The complete web experience
 ## Requirements
 
 - Windows 10 or 11
-- Node.js 18 or newer
+- Node.js 22.13 or newer
 - pnpm
 - Python 3.10 or newer
 - A working microphone for voice input
