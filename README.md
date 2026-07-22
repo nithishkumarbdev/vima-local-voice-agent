@@ -56,7 +56,7 @@ docs/                          Architecture, setup, and demo notes
 
 ## Quick start: core assignment
 
-Requirements: Node.js 18 or newer and pnpm.
+Requirements: Node.js 22.13 or newer and pnpm.
 
 ```bash
 pnpm install
